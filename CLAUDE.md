@@ -39,11 +39,11 @@ Feature modules. Most export both a `perSystem.packages.<name>` (the wrapped too
 
 ### shell/
 All shell modules are cross-platform — they export both `nixosModules.<x>` and `darwinModules.<x>`.
-- `zsh.nix` — `packages.myZsh` + `packages.myOhMyPosh` (oh-my-posh prompt, fzf, zoxide); module sets `users.users.simon.shell` and enables `programs.zsh` (option: `shells.zsh.enable`). Autosuggestions and syntax highlighting are sourced by the wrapper. It does not read `~/.zshrc` or `~/.zprofile`, so host-specific `PATH` entries go in the host's `configuration.nix`.
+- `zsh.nix` — `packages.myZsh` + `packages.myOhMyPosh` (oh-my-posh prompt, fzf, fzf-tab, zoxide, eza as `ls`, bat as `cat`); module sets `users.users.simon.shell` and enables `programs.zsh` (option: `shells.zsh.enable`). Autosuggestions and syntax highlighting are sourced by the wrapper. It does not read `~/.zshrc` or `~/.zprofile`, so host-specific `PATH` entries go in the host's `configuration.nix`.
 - `nushell.nix` — `packages.myNushell` + module installs it alongside `carapace` (option: `shells.nushell.enable`).
 - `tmux.nix` — `packages.myTmux` (gruvbox, vi keys; pbcopy/wl-copy selected by platform) + module installs it (option: `term.tmux.enable`).
 - `direnv.nix` — `programs.direnv + nix-direnv`.
-- `term.nix` — `gh`, `claude-code`, `ripgrep`, `fzf` in systemPackages.
+- `term.nix` — `gh`, `claude-code`, `ripgrep`, `fzf`, `nh` in systemPackages, plus `comma` with a prebuilt nix-index database (via the `nix-index-database` flake input).
 
 ### dev/
 - `neovim.nix` — cross-platform. Installs Neovim for the current platform. Exports `nixosModules.neovim` and `darwinModules.neovim`.

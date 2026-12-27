@@ -130,8 +130,9 @@ in
         hmSessionVariables = null;
 
         zshAliases = {
-          ls = "ls --color=auto";
-          ll = "ls -alF";
+          ls = "eza";
+          ll = "eza -alF --git";
+          cat = "bat --paging=never";
           gg = "git status -sb";
           gd = "git difftool";
           ssh-UU = "ssh sila3085@arrhenius.it.uu.se";
@@ -144,9 +145,11 @@ in
           SAVEHIST=5000
           setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
 
-          # zoxide, fzf and the prompt's git segment look these up by name
+          # Aliases, zoxide, fzf and the prompt's git segment look these up by name
           export PATH="$PATH:${
             lib.makeBinPath [
+              pkgs.bat
+              pkgs.eza
               pkgs.fzf
               pkgs.git
               pkgs.zoxide
@@ -156,6 +159,9 @@ in
           # fzf key bindings and completion
           source ${pkgs.fzf}/share/fzf/key-bindings.zsh
           source ${pkgs.fzf}/share/fzf/completion.zsh
+
+          # fzf-tab: after compinit, before plugins that wrap widgets
+          source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
 
           # zoxide (replaces cd)
           eval "$(${lib.getExe pkgs.zoxide} init zsh --cmd cd)"

@@ -65,7 +65,7 @@
       shells.zsh.enable = true;
       shells.nushell.enable = true;
 
-      programs.zsh.shellAliases.rebuild = "sudo nixos-rebuild switch --flake ~/nixos#laptop";
+      programs.zsh.shellAliases.rebuild = "nh os switch ~/nixos -H laptop";
 
       term.tmux.enable = true;
     };

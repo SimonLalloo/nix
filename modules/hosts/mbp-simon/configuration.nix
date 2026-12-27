@@ -27,7 +27,7 @@
       environment.systemPath = lib.mkBefore [ "$HOME/.local/bin" ];
       term.tmux.enable = true;
 
-      environment.shellAliases.rebuild = "sudo darwin-rebuild switch --flake ~/nix#mbp-simon";
+      environment.shellAliases.rebuild = "nh darwin switch ~/nix -H mbp-simon";
 
       users.users.simon = {
         name = "simon";
