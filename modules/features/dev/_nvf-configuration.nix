@@ -7,8 +7,8 @@
   vim = {
     theme = {
       enable = true;
-      name = "gruvbox";
-      style = "dark";
+      default = "gruvbox";
+      themes.gruvbox.enable = true;
     };
 
     options = {
@@ -38,9 +38,11 @@
       colorful-menu-nvim.enable = true; # Colors in the completion menu
       illuminate.enable = false; # Highlight word under cursor
       nvim-ufo.enable = true; # Folding
-      ui2.enable = true;
       modes-nvim.enable = false; # Color current line. Breaks visual mode when combined with which-key
     };
+
+    # Enable ui2 for better message formatting
+    luaConfigRC.ui2 = lib.nvim.dag.entryAnywhere "require('vim._core.ui2').enable()";
 
     utility = {
       sleuth.enable = true; # Auto-set tabstop, etc.
