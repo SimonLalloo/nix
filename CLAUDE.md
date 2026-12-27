@@ -49,6 +49,7 @@ All shell modules are cross-platform — they export both `nixosModules.<x>` and
 - `neovim.nix` — cross-platform. Installs Neovim for the current platform. Exports `nixosModules.neovim` and `darwinModules.neovim`.
 - `_nvf-configuration.nix` — Neovim configuration through the NVF framework (github:notashelf/nvf) with docs at https://nvf.notashelf.dev.
 - `development.nix` — cross-platform base dev tools (helix, rustup, gcc, lazygit, stylua, tree-sitter, harper, nodejs-slim, jdk, fd, gnumake; options: `development.python.enable` for Python toolchains). The NixOS module also installs `vscode-fhs` and `kdePackages.qtdeclarative`; the Darwin module installs `vscode`. Exports `nixosModules.development` and `darwinModules.development`.
+- `_scripts.nix` — custom scripts (`format`) and their dependencies (`jq`, `libxml2`), imported by `development.nix`.
 - `git.nix` — cross-platform git tooling (`gh`, `delta`, `meld`). Exports `nixosModules.git` and `darwinModules.git`.
 
 ### desktop/

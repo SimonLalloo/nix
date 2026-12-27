@@ -6,6 +6,7 @@ let
       environment.systemPackages = with pkgs; [
         gh
         claude-code
+        poppler-utils # Used by Claude to read PDFs
 
         ripgrep
         fzf

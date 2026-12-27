@@ -29,6 +29,7 @@ let
           gnumake
           bitwarden-cli
         ]
+        ++ import ./_scripts.nix pkgs
         ++ lib.optionals config.development.python.enable [
           ruff
           pyright
