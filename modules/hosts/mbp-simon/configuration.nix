@@ -1,7 +1,7 @@
 { self, ... }:
 {
   flake.darwinModules.mbpSimonConfiguration =
-    { ... }:
+    { lib, ... }:
     {
       imports = [
         self.darwinModules.nixSettings
@@ -22,6 +22,9 @@
       nixpkgs.hostPlatform = "aarch64-darwin";
 
       shells.zsh.enable = true;
+      # The wrapped zsh doesn't read ~/.zprofile or ~/.zshrc, so PATH is set up here
+      homebrew.enableZshIntegration = true;
+      environment.systemPath = lib.mkBefore [ "$HOME/.local/bin" ];
       term.tmux.enable = true;
 
       environment.shellAliases.rebuild = "sudo darwin-rebuild switch --flake ~/nix#mbp-simon";

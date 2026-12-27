@@ -107,13 +107,7 @@ let
         users.users.simon.shell = myZsh;
         environment.shells = [ myZsh ];
 
-        programs.zsh = {
-          enable = true;
-        }
-        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-          autosuggestions.enable = true;
-          syntaxHighlighting.enable = true;
-        };
+        programs.zsh.enable = true;
       };
     };
 in
@@ -138,7 +132,7 @@ in
         zshAliases = {
           ls = "ls --color=auto";
           ll = "ls -alF";
-          gg = "git status";
+          gg = "git status -sb";
           gd = "git difftool";
           ssh-UU = "ssh sila3085@arrhenius.it.uu.se";
           ssh-UPPMAX = "ssh -X simonla@rackham.uppmax.uu.se";
@@ -149,6 +143,15 @@ in
           HISTSIZE=5000
           SAVEHIST=5000
           setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
+
+          # zoxide, fzf and the prompt's git segment look these up by name
+          export PATH="$PATH:${
+            lib.makeBinPath [
+              pkgs.fzf
+              pkgs.git
+              pkgs.zoxide
+            ]
+          }"
 
           # fzf key bindings and completion
           source ${pkgs.fzf}/share/fzf/key-bindings.zsh
@@ -161,6 +164,10 @@ in
           eval "$(${lib.getExe self'.packages.myOhMyPosh} init zsh)"
 
           export PATH="$PATH:$HOME/.cargo/bin"
+
+          source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+          # Must be sourced last, so it sees all widgets defined above
+          source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
         '';
       };
     };
