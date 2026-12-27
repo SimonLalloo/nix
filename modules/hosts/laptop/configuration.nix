@@ -17,11 +17,15 @@
         self.nixosModules.hyprland
         self.nixosModules.niri
 
-        self.nixosModules.desktop
+        self.nixosModules.apps
+        self.nixosModules.work
+        self.nixosModules.personal
+        self.nixosModules.photos
+        self.nixosModules.wmUtils
+        self.nixosModules.syncthing
         self.nixosModules.kitty
         self.nixosModules.ghostty
         self.nixosModules.development
-        self.nixosModules.developmentLinux
         self.nixosModules.git
 
         self.nixosModules.zsh
@@ -53,8 +57,6 @@
 
       # Critical kernel parameters for Tiger Lake
       boot.kernelParams = [ "acpi_osi=Linux" ];
-
-      desktop.photos.enable = true;
 
       development = {
         python.enable = true;

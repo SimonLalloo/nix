@@ -59,8 +59,6 @@
       services.udisks2.enable = true; # Mount external storage on connect
       services.gvfs.enable = true;
 
-      programs.firefox.enable = true;
-
       environment.systemPackages = with pkgs; [
         btop
         dig

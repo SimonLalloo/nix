@@ -5,7 +5,6 @@
     {
       imports = [
         self.darwinModules.nixSettings
-        self.darwinModules.mac
 
         self.darwinModules.term
         self.darwinModules.direnv
@@ -16,7 +15,8 @@
         self.darwinModules.neovim
         self.darwinModules.development
         self.darwinModules.git
-        self.darwinModules.guiApps
+        self.darwinModules.apps
+        self.darwinModules.work
       ];
 
       nixpkgs.hostPlatform = "aarch64-darwin";

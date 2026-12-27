@@ -27,10 +27,11 @@ Cross-platform modules used by both NixOS and Darwin:
 ## modules/system/
 
 NixOS-only system-level modules. Each exports a `flake.nixosModules.<name>`:
-- `base.nix` — locale, fonts, audio (PipeWire), graphics, common services (firefox, openssh, printing, udisks2, gvfs), basic system packages
+- `base.nix` — locale, fonts, audio (PipeWire), graphics, common services (openssh, printing, udisks2, gvfs), basic system packages
 - `networking.nix` — NetworkManager, Eduroam profile, resolved
 - `bluetooth.nix` — Blueman, BLE
 - `virtualization.nix` — Docker, VirtualBox, libvirtd, KVM
+- `syncthing.nix` — Syncthing service
 
 ## modules/features/
 
@@ -47,14 +48,15 @@ All shell modules are cross-platform — they export both `nixosModules.<x>` and
 ### dev/
 - `neovim.nix` — cross-platform. Installs Neovim for the current platform. Exports `nixosModules.neovim` and `darwinModules.neovim`.
 - `_nvf-configuration.nix` — Neovim configuration through the NVF framework (github:notashelf/nvf) with docs at https://nvf.notashelf.dev.
-- `development.nix` — cross-platform base dev tools (helix, rustup, gcc, lazygit, stylua, tree-sitter, harper, nodejs-slim, jdk, fd, gnumake; options: `development.python.enable` for Python toolchains). Exports `nixosModules.development` and `darwinModules.development`.
-- `development-linux.nix` — Linux-only extras (`vscode-fhs`, `kdePackages.qtdeclarative`). Exports `nixosModules.developmentLinux`. Import only on NixOS.
+- `development.nix` — cross-platform base dev tools (helix, rustup, gcc, lazygit, stylua, tree-sitter, harper, nodejs-slim, jdk, fd, gnumake; options: `development.python.enable` for Python toolchains). The NixOS module also installs `vscode-fhs` and `kdePackages.qtdeclarative`; the Darwin module installs `vscode`. Exports `nixosModules.development` and `darwinModules.development`.
 - `git.nix` — cross-platform git tooling (`gh`, `delta`, `meld`). Exports `nixosModules.git` and `darwinModules.git`.
 
 ### desktop/
-Mostly Linux-only (do not import these on Darwin), except `gui.nix` which is cross-platform.
-- `gui.nix` — cross-platform GUI apps that build on both NixOS and Darwin (`firefox`, `spotify`, `obsidian`, `slack`, `vscode`, `bitwarden-desktop`) in `environment.systemPackages`. Exports `nixosModules.guiApps` and `darwinModules.guiApps`.
-- `packages.nix` — `nixosModules.desktop` (spotify, discord, obsidian, syncthing, etc.; option: `desktop.photos.enable`)
+Apps grouped by purpose. Importing a module turns it on (no enable options).
+- `apps.nix` — cross-platform everyday apps (`spotify`, `obsidian`, `bitwarden-desktop`, Firefox: `programs.firefox` on NixOS, Homebrew cask on Darwin). Exports `nixosModules.apps` and `darwinModules.apps`.
+- `work.nix` — cross-platform work apps (`slack`, `zoom-us`; `linear` on Darwin only). Exports `nixosModules.work` and `darwinModules.work`.
+- `personal.nix` — cross-platform personal apps (`discord`). Exports `nixosModules.personal` and `darwinModules.personal`.
+- `photos.nix` — Linux-only photo tools. Exports `nixosModules.photos`.
 - `kitty.nix` — `packages.myKitty` + `nixosModules.kitty` (installs `myKitty` via `environment.systemPackages`)
 - `ghostty.nix` — `packages.myGhostty` (ghostty wrapped via `symlinkJoin` + `makeWrapper` with `--config-file=` pointing at a nix-store config; GruvboxDark theme) + `nixosModules.ghostty` (installs `myGhostty` via `environment.systemPackages`)
 
@@ -63,6 +65,7 @@ Linux-only. Do not import on Darwin.
 - `niri.nix` — `packages.myNiri` + `nixosModules.niri`
 - `noctalia.nix` — `packages.myNoctalia` + `nixosModules.noctalia`
 - `hyprland.nix` — `nixosModules.hyprland`
+- `utils.nix` — `nixosModules.wmUtils` (thunar, pdfpc, dunst)
 
 ## modules/hosts/
 
@@ -71,7 +74,7 @@ Each host subdirectory has a `default.nix` that registers the top-level configur
 ### laptop/
 NixOS on a Lenovo laptop (x86_64-linux).
 - `default.nix` — defines `flake.nixosConfigurations.laptop`
-- `configuration.nix` — defines `flake.nixosModules.laptopConfiguration` (imports hardware, nixSettings, base, all feature modules including `developmentLinux`; hostname: laptop-nix)
+- `configuration.nix` — defines `flake.nixosModules.laptopConfiguration` (imports hardware, nixSettings, base, all feature modules; hostname: laptop-nix)
 - `hardware.nix` — defines `flake.nixosModules.laptopHardware` (filesystems, kernel modules, Intel microcode)
 
 Rebuild: `sudo nixos-rebuild switch --flake ~/nixos#laptop`
@@ -79,7 +82,7 @@ Rebuild: `sudo nixos-rebuild switch --flake ~/nixos#laptop`
 ### mbp-simon/
 nix-darwin on an M1 MacBook Pro (aarch64-darwin).
 - `default.nix` — defines `flake.darwinConfigurations.mbp-simon`
-- `configuration.nix` — defines `flake.darwinModules.mbpSimonConfiguration`. Imports the cross-platform `darwinModules.{nixSettings, term, direnv, zsh, tmux, neovim, development, git, guiApps}`. Does NOT import Linux-only modules (system/, desktop/, wm/, development-linux/).
+- `configuration.nix` — defines `flake.darwinModules.mbpSimonConfiguration`. Imports the cross-platform `darwinModules.{nixSettings, term, direnv, zsh, tmux, neovim, development, git, apps, work}`. Does NOT import Linux-only modules (system/, wm/).
 
 Note: these (usually) don't work with the rebuild command and need to be run directly in the terminal
 Initialize: `nix run nix-darwin --extra-experimental-features "nix-command flakes" -- switch --flake .#mbp-simon`

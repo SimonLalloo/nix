@@ -44,6 +44,21 @@ let
     };
 in
 {
-  flake.nixosModules.development = developmentModule;
-  flake.darwinModules.development = developmentModule;
+  flake.nixosModules.development =
+    { pkgs, ... }:
+    {
+      imports = [ developmentModule ];
+      environment.systemPackages = with pkgs; [
+        vscode-fhs
+        kdePackages.qtdeclarative # For some LaTeX compilation stuff
+      ];
+    };
+  flake.darwinModules.development =
+    { pkgs, ... }:
+    {
+      imports = [ developmentModule ];
+      environment.systemPackages = with pkgs; [
+        vscode
+      ];
+    };
 }
