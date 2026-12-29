@@ -17,6 +17,7 @@
         self.darwinModules.git
         self.darwinModules.apps
         self.darwinModules.work
+        self.darwinModules.localAi
       ];
 
       nixpkgs.hostPlatform = "aarch64-darwin";

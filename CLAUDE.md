@@ -52,6 +52,9 @@ All shell modules are cross-platform — they export both `nixosModules.<x>` and
 - `_scripts.nix` — custom scripts (`format`) and their dependencies (`jq`, `libxml2`), imported by `development.nix`.
 - `git.nix` — cross-platform git tooling (`gh`, `delta`, `meld`). Exports `nixosModules.git` and `darwinModules.git`.
 
+### ai/
+- `local-ai.nix` — cross-platform local coding agent. `packages.llmServe` (`llm-serve`: llama.cpp on port 8080, started manually; loads one model at a time and downloads it on first use) + `packages.myOpencode` (OpenCode restricted to those models, switch with `/models`). Both are generated from the `models` list at the top of the file. Exports `nixosModules.localAi` and `darwinModules.localAi`; only imported on `mbp-simon`.
+
 ### desktop/
 Apps grouped by purpose. Importing a module turns it on (no enable options).
 - `apps.nix` — cross-platform everyday apps (`spotify`, `obsidian`, `bitwarden-desktop`, Firefox: `programs.firefox` on NixOS, Homebrew cask on Darwin). Exports `nixosModules.apps` and `darwinModules.apps`.
@@ -83,7 +86,7 @@ Rebuild: `sudo nixos-rebuild switch --flake ~/nixos#laptop`
 ### mbp-simon/
 nix-darwin on an M1 MacBook Pro (aarch64-darwin).
 - `default.nix` — defines `flake.darwinConfigurations.mbp-simon`
-- `configuration.nix` — defines `flake.darwinModules.mbpSimonConfiguration`. Imports the cross-platform `darwinModules.{nixSettings, term, direnv, zsh, tmux, neovim, development, git, apps, work}`. Does NOT import Linux-only modules (system/, wm/).
+- `configuration.nix` — defines `flake.darwinModules.mbpSimonConfiguration`. Imports the cross-platform `darwinModules.{nixSettings, term, direnv, zsh, tmux, neovim, development, git, apps, work, localAi}`. Does NOT import Linux-only modules (system/, wm/).
 
 Note: these (usually) don't work with the rebuild command and need to be run directly in the terminal
 Initialize: `nix run nix-darwin --extra-experimental-features "nix-command flakes" -- switch --flake .#mbp-simon`
